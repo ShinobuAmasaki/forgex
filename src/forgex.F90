@@ -61,11 +61,9 @@ contains
       character(*), intent(in)  :: pattern
       logical                   :: res
 
-      character(:), allocatable :: buff
       type(tree_t)              :: tree
 
-      buff = trim(pattern)
-      call tree%build(buff)
+      call tree%build(pattern)
 
       res = tree%is_valid
    end function is_valid_regex_pattern
@@ -78,7 +76,6 @@ contains
       character(*), intent(in)  :: pattern, str
       logical                   :: res
 
-      character(:), allocatable :: buff
       type(tree_t)              :: tree
       type(automaton_t)         :: automaton
       integer                   :: from, to
@@ -92,10 +89,8 @@ contains
       from = INVALID_CHAR_INDEX
       to = INVALID_CHAR_INDEX
 
-      buff = trim(pattern)
-
       ! Build a syntax tree from buff, and store the result in tree and root.
-      call tree%build(buff)
+      call tree%build(pattern)
 
       ! Reterns .false. if the given pattern is invalid.
       if (.not. tree%is_valid) then
@@ -108,7 +103,7 @@ contains
       call extract_literal(tree, entirely_fixed_string, prefix, suffix, factor_unused)
       
       ! If the pattern consists only of fixed character string,
-      if (entirely_fixed_string /= '') then
+      if (len(entirely_fixed_string) > 0) then
 
          ! from_l stores the position of the literal in input text.
          from = index(str, entirely_fixed_string)
@@ -186,7 +181,7 @@ contains
       end if
 
       if (is_there_dollar_at_the_end(pattern)) then
-         buff = buff(1:len_trim(pattern)-1)
+         buff = buff(1:len(pattern)-1)
       end if
 
       ! Build a syntax tree from buff, and store the result in tree and root.
@@ -204,7 +199,7 @@ contains
       call extract_literal(tree, entirely_fixed_string, prefix, suffix, factor_unused)
 
       ! If the pattern consists only of fixed character string,
-      if (entirely_fixed_string /= '') then
+      if (len(entirely_fixed_string) > 0) then
          if (len(str) == len(entirely_fixed_string)) then
             ! return true if the lengths are equal and the strings are equal.
             res = str == entirely_fixed_string
@@ -241,7 +236,6 @@ contains
       integer, optional,         intent(inout) :: length, from, to, status
       character(*), optional,    intent(inout) :: err_msg
 
-      character(:),      allocatable :: buff
       type(tree_t)                   :: tree
       type(automaton_t)              :: automaton
       integer                        :: from_l, to_l
@@ -257,10 +251,9 @@ contains
       to_l = INVALID_CHAR_INDEX
       if (present(status)) status = SYNTAX_VALID
       if (present(err_msg)) err_msg = get_error_message(SYNTAX_VALID)
-      buff = trim(pattern)
 
       ! Build tree from regex pattern in the buff variable.
-      call tree%build(buff)
+      call tree%build(pattern)
 
       ! Assigns invalid value of arguments if the given pattern is invalid.
       if (.not. tree%is_valid) then
@@ -278,7 +271,7 @@ contains
       call extract_literal(tree, entirely_fixed_string, prefix, suffix, factor_unused)
 
       ! If the pattern consists only of fixed character string,
-      if (entirely_fixed_string /= '') then
+      if (len(entirely_fixed_string) > 0) then
 
          ! from_l stores the position of the literal in input text.
          from_l = index(text, entirely_fixed_string)

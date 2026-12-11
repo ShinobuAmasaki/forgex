@@ -58,7 +58,7 @@ contains
 
       from = 0
       to = 0
-      do_brute_force = prefix == ''
+      do_brute_force = len(prefix) == 0
       suf_idx = INVALID_CHAR_INDEX
 
       cur_i = automaton%initial_index
@@ -226,8 +226,8 @@ contains
       end if
       
       ! If prefix and suffix are empty strings, each flag is set.
-      empty_pre   = prefix == ''
-      empty_post  = suffix == ''
+      empty_pre   = len(prefix) == 0
+      empty_post  = len(suffix) == 0
 
       ! If the string is not an empty string, branch the process.
       if (len(string) > 0) then

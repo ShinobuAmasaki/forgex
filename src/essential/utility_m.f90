@@ -28,10 +28,9 @@ contains
 
       res = .false.
 
-      buff = adjustl(pattern)
-      if (len(buff) == 0) return
+      if (len(pattern) == 0) return
 
-      res = buff(1:1) == '^'
+      res = pattern(1:1) == '^'
    end function is_there_caret_at_the_top
 
 
@@ -46,10 +45,9 @@ contains
 
       res = .false.
       
-      buff = trim(pattern)
-      if (len(buff) == 0) return
+      if (len(pattern) == 0) return
 
-      res = buff(len_trim(buff):len_trim(buff)) == '$'
+      res = pattern(len(pattern):len(pattern)) == '$'
    end function is_there_dollar_at_the_end
 
 

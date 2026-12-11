@@ -230,12 +230,11 @@ contains
       character(*), intent(in) :: c1, c2
       character(:), allocatable :: res
 
-      integer :: max_len
       res = theta
-      if (len_trim(c1) > len_trim(c2)) then
-         res = trim(adjustl(c1))
+      if (len(c1) > len(c2)) then
+         res = c1
       else
-         res = trim(adjustl(c2))
+         res = c2
       end if
    end function best
 
@@ -277,8 +276,8 @@ contains
       character(:), allocatable :: retval
 
       character(:), allocatable :: rc1, rc2
-      integer :: n, i
-      n = max(len_trim(c1), len_trim(c2))
+      integer :: n
+      n = max(len(c1), len(c2))
 
       allocate(character(n):: rc1, rc2)
 
